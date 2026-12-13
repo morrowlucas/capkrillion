@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f0e7">
+    <meta name="theme-color" content="#f3f5f8">
     <meta name="description" content="Play Rare Air, a Civil Air Patrol trivia game where less obvious correct answers score higher.">
     <title>Rare Air · Civil Air Patrol Trivia</title>
     <link rel="stylesheet" href="styles.css">
@@ -137,9 +137,14 @@
             <li class="log-slot"><span>Round 4</span><strong aria-label="Pending">–</strong></li>
             <li class="log-slot"><span>Round 5</span><strong aria-label="Pending">–</strong></li>
           </ol>
-          <p class="log-note">Each correct answer earns up to 100 points. Point values are curated for this game.</p>
+          <details class="rarity-legend">
+            <summary>Rarity levels</summary>
+            <ul id="rarity-list"></ul>
+            <p class="log-note">Rarity is estimated for this game.</p>
+          </details>
         </aside>
       </main>
+      <footer class="game-footer">An unofficial Civil Air Patrol trivia game.</footer>
     </div>
   </body>
 </html>

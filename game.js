@@ -3,7 +3,15 @@
 
   const ROUND_COUNT = 5;
   const ROUND_SECONDS = 30;
-  const MAX_SCORE = ROUND_COUNT * 100;
+  const TIERS = new Map([
+    [10, { name: 'Curry', symbol: '⬜' }],
+    [15, { name: 'Lindbergh', symbol: '⬛' }],
+    [30, { name: 'Mitchell', symbol: '🟦' }],
+    [60, { name: 'Earhart', symbol: '🟪' }],
+    [85, { name: 'Eaker', symbol: '🟥' }],
+    [100, { name: 'Spaatz', symbol: '🟨' }],
+  ]);
+  const MAX_SCORE = ROUND_COUNT * Math.max(...TIERS.keys());
   const STORAGE_PREFIX = 'rare-air.daily.v1.';
   const oneDay = 24 * 60 * 60 * 1000;
   const byId = (id) => document.getElementById(id);
@@ -57,16 +65,15 @@
 
   function dailyQuestions(day) {
     const dayNumber = Math.floor(day.getTime() / oneDay);
-    const daily = categories.map((category, index) => {
+    const first = dayNumber % categories.length;
+    const scheduled = [...categories.slice(first), ...categories.slice(0, first)].slice(0, ROUND_COUNT);
+    const daily = scheduled.map((category) => {
+      const index = categories.indexOf(category);
       const pool = QUESTIONS.filter((question) => question.category === category);
       // Rotate through a fixed deck per category so the primary picks vary each day.
       const deck = shuffle(pool, seededRandom(9643 + index * 119));
       return deck[(dayNumber + index) % deck.length];
     });
-    const bonusCategory = categories[dayNumber % categories.length];
-    const bonusPool = QUESTIONS.filter((question) =>
-      question.category === bonusCategory && !daily.includes(question));
-    daily.push(bonusPool[Math.floor(dayNumber / categories.length) % bonusPool.length]);
     return shuffle(daily, seededRandom(dayNumber));
   }
 
@@ -115,8 +122,8 @@
     if (readDaily(completed.date)) return;
     dailyCache.set(completed.date, completed);
     try {
-      const { date, timed, entries } = completed;
-      localStorage.setItem(STORAGE_PREFIX + date, JSON.stringify({ date, timed, entries }));
+      const { date, timed, tiered, entries } = completed;
+      localStorage.setItem(STORAGE_PREFIX + date, JSON.stringify({ date, timed, tiered, entries }));
     } catch {
       // Keep the result available for this page session when storage is restricted.
     }
@@ -196,6 +203,7 @@
       mode: selectedMode,
       date,
       timed: !byId('untimed').checked,
+      tiered: true,
       questions: selectedMode === 'daily' ? dailyQuestions(day) : practiceQuestions(day),
       entries: [],
     };
@@ -277,7 +285,7 @@
     const source = byId('feedback-source');
     feedback.dataset.outcome = entry.kind;
     if (entry.kind === 'correct') {
-      title.textContent = `+${entry.points} points`;
+      title.textContent = `${TIERS.get(entry.points).name} · +${entry.points} points`;
       detail.textContent = entry.text;
     } else {
       const titles = { unknown: 'Outside the answer key', skipped: 'Round skipped', timeout: 'Time’s up' };
@@ -287,7 +295,7 @@
     const best = [...question.answers].filter(([label]) => label !== entry.text || entry.kind !== 'correct')
       .sort((a, b) => b[1] - a[1])[0];
     const exampleLabel = entry.kind === 'correct' ? 'Another answer' : 'Example answer';
-    example.textContent = best ? `${exampleLabel} · ${best[0]} (+${best[1]})` : '';
+    example.textContent = best ? `${exampleLabel} · ${best[0]} · ${TIERS.get(best[1]).name} (+${best[1]})` : '';
     example.hidden = !best;
     source.href = question.source.url;
     source.textContent = question.source.label;
@@ -326,7 +334,8 @@
       source.rel = 'noopener noreferrer';
       source.title = question.source.label;
       const descriptions = { unknown: 'Outside the answer key', skipped: 'Skipped', timeout: 'Time’s up' };
-      answerText.textContent = entry.kind === 'correct' ? entry.text :
+      const tier = flight.tiered ? TIERS.get(entry.points)?.name : '';
+      answerText.textContent = entry.kind === 'correct' ? [entry.text, tier].filter(Boolean).join(' · ') :
         (entry.text ? `${entry.text} · ${descriptions[entry.kind]}` : descriptions[entry.kind]);
       points.textContent = `+${entry.points}`;
       label.append(source, answerText);
@@ -340,12 +349,8 @@
 
   function resultShareText() {
     const title = flight.mode === 'daily' ? `Daily flight · ${displayDate(flight.date)}` : 'Practice flight';
-    const track = flight.entries.map(({ points }) => {
-      if (points === 100) return '🟨';
-      if (points >= 75) return '🟩';
-      if (points > 0) return '🟦';
-      return '⬜';
-    }).join('');
+    const track = flight.entries.map(({ points }) =>
+      (flight.tiered ? TIERS.get(points)?.symbol : undefined) || (points ? '🟦' : '◻️')).join('');
     return `Rare Air · ${title}\n${track} ${score(flight.entries)}/${MAX_SCORE} (${flight.timed ? 'timed' : 'untimed'})`;
   }
 
@@ -423,6 +428,17 @@
     if (!document.hidden && activeView === 'briefing') updateBriefing();
     if (!document.hidden && activeView === 'round') tickTimer();
   });
+
+  const legend = Array.from(TIERS, ([points, { name }]) => {
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    const value = document.createElement('strong');
+    label.textContent = name;
+    value.textContent = `${points} pts`;
+    row.append(label, value);
+    return row;
+  });
+  byId('rarity-list').replaceChildren(...legend);
 
   changeView('briefing');
   updateBriefing();
