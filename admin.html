@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>CAPillion · Question editor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <main class="site-shell admin-shell">
+    <header class="site-header"><strong class="wordmark">CAPillion</strong><a href="/">Play CAPillion</a></header>
+    <section aria-labelledby="editor-title" class="surface admin-panel">
+      <h1 id="editor-title">Question editor</h1>
+      <p>Saved questions can appear when the next Daily Flight set is created.</p>
+      <form id="question-editor">
+        <label for="admin-token">Owner access key</label>
+        <input id="admin-token" type="password" minlength="32" required autocomplete="current-password">
+        <label for="question-prompt">Question</label>
+        <input id="question-prompt" required maxlength="180" placeholder="Name a CAP aerospace achievement.">
+        <label for="question-scope">Hint or scope (optional)</label>
+        <input id="question-scope" maxlength="240">
+        <fieldset class="admin-answers">
+          <legend>Accepted answers</legend>
+          <div id="admin-answer-list"></div>
+          <button id="add-answer" class="button button-secondary" type="button">Add answer</button>
+        </fieldset>
+        <label for="question-source">Source URL (optional)</label>
+        <input id="question-source" type="url" maxlength="500" placeholder="https://">
+        <label for="question-source-label">Source label (optional)</label>
+        <input id="question-source-label" maxlength="100">
+        <button id="save-question" class="button button-primary" type="submit">Save question</button>
+        <p id="question-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <template id="answer-row">
+    <fieldset class="admin-answer-row">
+      <legend class="answer-number"></legend>
+      <label>Answer <input class="answer-name" maxlength="160" required></label>
+      <label>Rarity <select class="answer-points">
+        <option value="10">Curry · 10</option>
+        <option value="15">Lindbergh · 15</option>
+        <option value="30" selected>Mitchell · 30</option>
+        <option value="60">Earhart · 60</option>
+        <option value="85">Eaker · 85</option>
+        <option value="100">Spaatz · 100</option>
+      </select></label>
+      <label>Aliases (optional, one per line) <textarea class="answer-aliases" rows="2" maxlength="3200"></textarea></label>
+      <button class="button button-text remove-answer" type="button">Remove answer</button>
+    </fieldset>
+  </template>
+</body>
+</html>

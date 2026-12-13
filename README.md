@@ -46,3 +46,9 @@ The plane climbs in proportion to the round score total. Personal flight history
 Daily results are counted once per browser per day. The standings show how many other flights scored lower, the median score, and the number of completed flights. Timed and untimed results are grouped separately. The service stores a day-scoped hash and score, without names or account details.
 
 On Netlify, the build uses `npm run build` and publishes `dist`. The standings function uses Netlify Blobs for persistent storage. To keep the existing GitHub Pages player URL, set the published page’s `capillion-standings` meta content to the deployed Netlify function HTTPS URL. The function accepts requests from the existing GitHub Pages origin and its own site.
+
+## Owner question editor
+
+Open `/admin.html` on the Netlify deployment. Add the question, accepted answers, optional aliases and a rarity tier for each answer. An HTTPS source link is optional. The editor sends your access key to the same Netlify site for each save and does not put it in the browser’s local storage.
+
+Set `CAPILLION_ADMIN_TOKEN` as a Functions environment variable on Netlify, using a private access key of at least 32 characters. Keep the key with the question-bank owner. Saved questions are stored in Netlify Blobs. An already-created Daily Flight set stays fixed, and new questions can appear in subsequently created sets. Each game still has seven rounds.

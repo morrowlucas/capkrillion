@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const ROUND_COUNT = QUESTIONS.length;
+  const ROUND_COUNT = 7;
   const ROUND_SECONDS = 30;
   const TIERS = new Map([
     [10, { name: 'Curry', symbol: '⬜' }],
@@ -16,7 +16,6 @@
   const PRACTICE_PREFIX = 'rare-air.practice.v1.';
   const BROWSER_ID_KEY = 'capillion.standings.browser.v1';
   const { shuffle, dailyQuestions, bankRevision } = CAPillionRules;
-  const questionRevision = bankRevision(QUESTIONS);
   const NO_TAKEOFF = 'Flight Did Not Takeoff';
   const oneDay = 24 * 60 * 60 * 1000;
   const byId = (id) => document.getElementById(id);
@@ -38,6 +37,7 @@
   let previousPractice = '';
   let timerHandle;
   let deadline;
+  let starting = false;
 
   function localDay() {
     const now = new Date();
@@ -52,8 +52,8 @@
     return dateFormat.format(new Date(`${key}T00:00:00Z`));
   }
 
-  function practiceQuestions() {
-    const deck = shuffle(QUESTIONS);
+  function practiceQuestions(bank) {
+    const deck = shuffle(bank).slice(0, ROUND_COUNT);
     if (deck.map((question) => question.id).join(',') === previousPractice) {
       deck.push(deck.shift());
     }
@@ -110,14 +110,18 @@
     if (dailyCache.has(key)) return dailyCache.get(key);
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_PREFIX + key));
+      const savedQuestions = Array.isArray(saved?.questions) ? saved.questions : [];
       if (saved?.date !== key || typeof saved.timed !== 'boolean' ||
           !Array.isArray(saved.entries) || saved.entries.length !== ROUND_COUNT ||
-          saved.entries.some(({ id, kind, text, points }) => !questionById.has(id) ||
+          saved.entries.some(({ id, kind, text, points }) => (!questionById.has(id) && !savedQuestions.some((question) =>
+            question?.id === id && typeof question.prompt === 'string')) ||
             !['correct', 'unknown', 'skipped', 'timeout'].includes(kind) ||
             typeof text !== 'string' || (kind === 'correct' ? !TIERS.has(points) : points !== 0))) {
         return null;
       }
-      return { ...saved, mode: 'daily', questions: saved.entries.map(({ id }) => questionById.get(id)) };
+      const questions = saved.entries.map(({ id }) =>
+        savedQuestions.find((question) => question?.id === id) ?? questionById.get(id));
+      return { ...saved, mode: 'daily', questions };
     } catch {
       return null;
     }
@@ -127,8 +131,9 @@
     if (readDaily(completed.date)) return;
     dailyCache.set(completed.date, completed);
     try {
-      const { date, timed, entries, finishedAt } = completed;
-      localStorage.setItem(STORAGE_PREFIX + date, JSON.stringify({ date, timed, entries, finishedAt }));
+      const { date, timed, entries, finishedAt, questionRevision } = completed;
+      const questions = completed.questions.map(({ id, prompt, source }) => ({ id, prompt, source }));
+      localStorage.setItem(STORAGE_PREFIX + date, JSON.stringify({ date, timed, entries, finishedAt, questions, questionRevision }));
     } catch {
       // Keep the result available for this page session when storage is restricted.
     }
@@ -281,22 +286,42 @@
     byId('briefing-title').focus();
   }
 
-  function startFlight() {
-    const day = localDay();
-    const date = dayKey(day);
-    const saved = selectedMode === 'daily' ? readDaily(date) : null;
+  async function startFlight() {
+    if (starting) return;
+    const date = dayKey(localDay());
+    const mode = selectedMode;
+    const timed = !byId('untimed').checked;
+    const saved = mode === 'daily' ? readDaily(date) : null;
     if (saved) {
       flight = saved;
       showResults();
       return;
     }
-    flight = {
-      mode: selectedMode,
-      date,
-      timed: !byId('untimed').checked,
-      questions: selectedMode === 'daily' ? dailyQuestions(QUESTIONS, date) : practiceQuestions(),
-      entries: [],
-    };
+
+    const endpoint = byId('standings-endpoint').getAttribute('content');
+    const startButton = byId('start-game');
+    let bank = QUESTIONS;
+    if (endpoint) {
+      starting = true;
+      startButton.disabled = true;
+      try {
+        const url = new URL('questions', new URL(endpoint, document.baseURI));
+        url.searchParams.set('date', date);
+        const response = await fetch(url, { signal: AbortSignal.timeout(3500) });
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data.questions) && data.questions.length >= ROUND_COUNT) bank = data.questions;
+        }
+      } catch {
+        // The bundled question bank keeps the game playable offline.
+      } finally {
+        starting = false;
+        startButton.disabled = false;
+      }
+    }
+    if (activeView !== 'briefing' || selectedMode !== mode) return;
+    const questions = mode === 'daily' ? dailyQuestions(bank, date) : practiceQuestions(bank);
+    flight = { mode, date, timed, questions, questionRevision: bankRevision(questions), entries: [] };
     showRound();
   }
 
@@ -394,9 +419,9 @@
     title.textContent = correct ? `${TIERS.get(entry.points).name} · +${entry.points} points` : titles[entry.kind];
     detail.textContent = corrected ? `Corrected to ${entry.text}` : entry.text;
     detail.hidden = !correct;
-    source.href = question.source.url;
-    source.textContent = question.source.label;
-    source.hidden = !correct;
+    source.href = question.source?.url || '';
+    source.textContent = question.source?.label || '';
+    source.hidden = !correct || !question.source;
     const lastRound = flight.entries.length === ROUND_COUNT;
     byId('next-round-label').textContent = lastRound ? 'View results' : 'Next round';
     feedback.hidden = false;
@@ -441,7 +466,7 @@
           date: result.date,
           timed: result.timed,
           browserId,
-          questionRevision,
+          questionRevision: result.questionRevision || bankRevision(result.questions),
           answers: result.entries.map(({ id, kind, text }) => ({ id, text: kind === 'correct' ? text : null })),
         }),
       });
@@ -481,17 +506,18 @@
     summary.textContent = `${correct} of ${ROUND_COUNT} answers scored.`;
     shareStatus.hidden = true;
     shareStatus.textContent = '';
-    const rows = flight.entries.map((entry) => {
+    const rows = flight.entries.map((entry, index) => {
       const row = document.createElement('li');
       const label = document.createElement('span');
       const answerText = document.createElement('small');
       const points = document.createElement('strong');
-      const question = questionById.get(entry.id);
+      const question = flight.questions[index];
       const correct = entry.kind === 'correct';
-      const prompt = document.createElement(correct ? 'a' : 'strong');
+      const hasSource = correct && question.source?.url?.startsWith('https://');
+      const prompt = document.createElement(hasSource ? 'a' : 'strong');
       row.className = 'result-item';
       prompt.textContent = question.prompt;
-      if (correct) {
+      if (hasSource) {
         prompt.href = question.source.url;
         prompt.target = '_blank';
         prompt.rel = 'noopener noreferrer';

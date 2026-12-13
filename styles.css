@@ -833,3 +833,18 @@ p, h1, h2 { margin: 0; }
 .standings p { margin: 0; }
 #standings-detail { color: #bbc9e4; font-size: .88rem; }
 #standings-retry { margin-top: 9px; }
+
+.admin-shell { max-width: 720px; }
+.admin-shell a { color: #dae6ff; }
+.admin-panel { margin-top: 22px; padding: clamp(16px, 5vw, 32px); }
+.admin-panel h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); }
+.admin-panel form { display: grid; gap: 8px; margin-top: 20px; }
+.admin-panel input, .admin-panel select, .admin-panel textarea {
+  display: block; width: 100%; min-height: 44px; padding: 8px 10px; font: inherit;
+  color: var(--ink); background: #0a142a; border: 1px solid #667aa6; border-radius: 6px;
+}
+.admin-panel label { font-weight: 700; }
+.admin-panel fieldset { min-width: 0; margin: 5px 0; padding: 10px; border: 1px solid #445a85; border-radius: 7px; }
+.admin-panel legend { padding: 0 5px; }
+.admin-answer-row { display: grid; gap: 8px; margin-bottom: 12px !important; }
+.admin-answer-row .button, .admin-panel #save-question { justify-self: start; }

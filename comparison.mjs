@@ -1,10 +1,8 @@
 import { createHash } from 'node:crypto';
-import questions from './questions.js';
+import base from './questions.js';
+import { eligibleDate } from './question-bank.mjs';
 import rules from './flight-rules.js';
 
-const revision = rules.bankRevision(questions);
-const dayLength = 86400000;
-const latestDateOffset = dayLength;
 const saveAttempts = 6;
 const maximumBodyLength = 48_000;
 
@@ -22,7 +20,7 @@ function resultFor(entries, score) {
   };
 }
 
-export function createComparisonHandler(store, now = Date.now) {
+export function createComparisonHandler(store, now = Date.now, bankForDay = async () => base) {
   return async (request) => {
     const origin = request.headers.get('Origin');
     const allowed = origin === 'https://morrowlucas.github.io' ||
@@ -51,18 +49,20 @@ export function createComparisonHandler(store, now = Date.now) {
       return respond({ error: 'Submit a completed Daily Flight.' }, 400);
     }
     const { date, timed, browserId, questionRevision, answers } = submission ?? {};
-    const parsedDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
-      ? Date.parse(date + 'T00:00:00Z') : NaN;
-    const utcToday = Math.floor(now() / dayLength) * dayLength;
-    if (!Number.isFinite(parsedDate) || new Date(parsedDate).toISOString().slice(0, 10) !== date ||
-        Math.abs(parsedDate - utcToday) > latestDateOffset || typeof timed !== 'boolean' ||
+    if (!eligibleDate(date, now()) || typeof timed !== 'boolean' ||
         typeof browserId !== 'string' || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(browserId) ||
-        !Array.isArray(answers) || answers.length !== questions.length) {
+        !Array.isArray(answers) || answers.length !== 7) {
       return respond({ error: 'This Daily Flight is ineligible for standings.' }, 400);
     }
+    let ordered;
+    try {
+      ordered = rules.dailyQuestions(await bankForDay(date), date);
+    } catch {
+      return respond({ error: 'The daily question set is temporarily unavailable.' }, 503);
+    }
+    const revision = rules.bankRevision(ordered);
     if (questionRevision !== revision) return respond({ error: 'Update to the latest game before comparing scores.' }, 409);
 
-    const ordered = rules.dailyQuestions(questions, date);
     let points = 0;
     for (const [index, answer] of answers.entries()) {
       const question = ordered[index];
