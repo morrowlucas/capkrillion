@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f0e7">
+    <meta name="description" content="Play Rare Air, a Civil Air Patrol trivia game where less obvious correct answers score higher.">
+    <title>Rare Air · Civil Air Patrol Trivia</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="questions.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="wordmark" aria-label="Rare Air">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>RARE AIR</span>
+        </div>
+        <time id="date-stamp" class="date-stamp"></time>
+      </header>
+
+      <noscript>
+        <p class="noscript-notice">Enable JavaScript in your browser to play Rare Air.</p>
+      </noscript>
+
+      <main class="game-layout">
+        <div class="game-column">
+          <section id="briefing" aria-labelledby="briefing-title">
+            <div class="hero">
+              <img class="hero-image" src="hero.jpg" alt="" fetchpriority="high">
+              <div class="hero-content">
+                <p id="briefing-date" class="hero-kicker">RARE-ANSWER QUIZ</p>
+                <h1 id="briefing-title" tabindex="-1">Civil Air<br class="hero-break"> Patrol trivia</h1>
+                <p class="hero-summary">Find the less obvious correct answer to fly up the scorecard.</p>
+              </div>
+            </div>
+
+            <div class="setup-panel surface">
+              <div class="setup-heading">
+                <h2 id="mode-heading">Choose a game mode</h2>
+                <span class="round-count">5 rounds</span>
+              </div>
+              <div class="mode-grid" role="group" aria-labelledby="mode-heading">
+                <button id="daily-mode" class="mode-card" type="button" aria-pressed="true">
+                  <span class="mode-icon mode-icon-daily" aria-hidden="true"></span>
+                  <span class="mode-copy"><strong>Daily flight</strong><small>A new set each day</small></span>
+                  <span class="mode-indicator" aria-hidden="true"></span>
+                </button>
+                <button id="practice-mode" class="mode-card" type="button" aria-pressed="false">
+                  <span class="mode-icon mode-icon-practice" aria-hidden="true"></span>
+                  <span class="mode-copy"><strong>Practice flight</strong><small>Play a shuffled set anytime</small></span>
+                  <span class="mode-indicator" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p id="briefing-status" class="briefing-status" role="status" hidden></p>
+              <div class="setup-actions">
+                <label class="timer-option" for="untimed">
+                  <input id="untimed" type="checkbox" role="switch" aria-describedby="timer-description">
+                  <span class="toggle-track" aria-hidden="true"></span>
+                  <span><strong>Untimed mode</strong><small id="timer-description">30 seconds per round by default</small></span>
+                </label>
+                <button id="start-game" class="button button-primary" type="button"><span id="start-game-label">Start daily flight</span><span class="arrow" aria-hidden="true"></span></button>
+              </div>
+            </div>
+          </section>
+
+          <section id="round" class="surface round-panel" aria-labelledby="round-prompt" hidden>
+            <header class="round-header">
+              <p id="round-position" class="eyebrow round-position"></p>
+              <div class="round-header-actions">
+                <span class="clock-readout">
+                  <span class="clock-icon" aria-hidden="true"></span>
+                  <span id="round-clock"></span>
+                </span>
+                <button id="quit-game" class="button button-text button-quit" type="button">Exit</button>
+              </div>
+            </header>
+            <progress id="round-timer" class="round-timer" aria-label="Seconds remaining" max="30" value="30"></progress>
+            <div class="round-body">
+              <p id="round-category" class="category"></p>
+              <h1 id="round-prompt" tabindex="-1"></h1>
+              <p id="round-scope" class="round-scope"></p>
+              <form id="answer-form" class="answer-form" autocomplete="off">
+                <label for="answer">Your answer</label>
+                <input id="answer" type="text" name="answer" maxlength="160" autocapitalize="sentences" spellcheck="false" aria-describedby="round-prompt round-scope">
+                <div class="round-actions">
+                  <button id="submit-answer" class="button button-primary" type="submit">Submit answer<span class="arrow" aria-hidden="true"></span></button>
+                  <button id="skip-answer" class="button button-text" type="button">Skip round</button>
+                </div>
+              </form>
+              <div id="feedback" class="feedback" hidden>
+                <h2 id="feedback-title" tabindex="-1"></h2>
+                <p id="feedback-detail"></p>
+                <p id="feedback-example" class="feedback-example"></p>
+                <a id="feedback-source" class="source-link" target="_blank" rel="noopener noreferrer" hidden></a>
+                <button id="next-round" class="button button-primary" type="button"><span id="next-round-label">Next round</span><span class="arrow" aria-hidden="true"></span></button>
+              </div>
+            </div>
+          </section>
+
+          <section id="results" class="surface results-panel" aria-labelledby="result-title" hidden>
+            <div class="results-heading">
+              <div>
+                <p id="result-kicker" class="eyebrow"></p>
+                <h1 id="result-title" tabindex="-1">Flight complete</h1>
+                <p id="result-summary" class="result-summary"></p>
+              </div>
+              <div class="result-total" role="group" aria-label="Final score">
+                <strong id="result-score">0</strong>
+                <span>out of 500 points</span>
+              </div>
+            </div>
+            <ol id="result-list" class="result-list" aria-label="Scores by round"></ol>
+            <div class="result-actions">
+              <button id="share-result" class="button button-primary" type="button">Share score<span class="arrow" aria-hidden="true"></span></button>
+              <button id="back-to-briefing" class="button button-secondary" type="button">Back to briefing</button>
+            </div>
+            <p id="share-status" class="share-status" role="status" hidden></p>
+          </section>
+        </div>
+
+        <aside class="flight-log" aria-labelledby="log-heading">
+          <div class="log-header">
+            <h2 id="log-heading">Flight log</h2>
+            <span class="log-status" id="log-mode">Daily flight</span>
+          </div>
+          <div class="log-score" role="group" aria-label="Current score">
+            <div class="radar-rings" aria-hidden="true"><span></span></div>
+            <strong id="log-score">0</strong>
+            <span>of 500 points</span>
+          </div>
+          <ol id="log-list" class="log-list" aria-label="Round progress">
+            <li class="log-slot"><span>Round 1</span><strong aria-label="Pending">–</strong></li>
+            <li class="log-slot"><span>Round 2</span><strong aria-label="Pending">–</strong></li>
+            <li class="log-slot"><span>Round 3</span><strong aria-label="Pending">–</strong></li>
+            <li class="log-slot"><span>Round 4</span><strong aria-label="Pending">–</strong></li>
+            <li class="log-slot"><span>Round 5</span><strong aria-label="Pending">–</strong></li>
+          </ol>
+          <p class="log-note">Each correct answer earns up to 100 points. Point values are curated for this game.</p>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
