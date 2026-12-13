@@ -1,6 +1,6 @@
-# Rare Air
+# CAPillion
 
-Rare Air is a browser trivia game about Civil Air Patrol. Type one correct answer per round and look for a less obvious pick to earn more points. Each flight has five rounds with 30 seconds per round and an optional untimed mode.
+CAPillion is a browser trivia game about Civil Air Patrol. Type one correct answer per round and look for a less obvious pick to earn more points. Each flight has seven rounds with 30 seconds per round and an optional untimed mode.
 
 ## Play locally
 
@@ -10,11 +10,13 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 python3 -m http.server 8000
 ```
 
-Daily flight changes with the calendar date. The browser saves your completed daily score when local storage is available. Practice flight shuffles a separate set of questions and can be replayed anytime.
+Daily flight uses a date-seeded question order. The browser saves your completed daily score when local storage is available. Practice flight reshuffles the same seven questions and can be replayed anytime.
 
 ## Question bank
 
-`questions.js` contains 23 prompts. Each entry has a unique `id`, a `category`, a `prompt`, a `scope`, a `source` with `label` and `url`, and an `answers` array. Each answer is an array of the form `[displayName, points, aliases]`, where `aliases` is an array of accepted alternate spellings or abbreviations. Use an empty array when an answer has no aliases.
+Only the repository owner maintains the question bank. Players have no question submission or upload control.
+
+`questions.js` contains the seven owner-approved prompts. Each entry has a unique `id`, a `prompt`, a `scope`, a `source` with `label` and `url`, and an `answers` array. Each answer is an array of the form `[displayName, points, aliases]`, where `aliases` is an array of accepted alternate spellings or abbreviations. Use an empty array when an answer has no aliases.
 
 The game uses six AI-estimated rarity levels. Each prompt links to its reference source in the debrief.
 
@@ -31,6 +33,16 @@ The [2021 Wikipedia NCSA list](https://en.wikipedia.org/wiki/National_Cadet_Spec
 
 ## Branding
 
-Rare Air is an unofficial game. The web palette follows the colors named in the publicly available [CAP heraldry guidance](https://incountry.us/cappatches/library/regs/210125-CAPR1103.pdf#page=5). The full [CAP Brand Portal](https://brand.gocivilairpatrol.com) requires sign-in.
+CAPillion is an unofficial game. The web palette follows the colors named in the publicly available [CAP heraldry guidance](https://incountry.us/cappatches/library/regs/210125-CAPR1103.pdf#page=5). The full [CAP Brand Portal](https://brand.gocivilairpatrol.com) requires sign-in.
 
 The airplane image in `hero.jpg` was generated with AI.
+
+During a round, a rejected guess displays a flag and leaves the answer field open while the timer continues. Slight misspellings and swapped letters are corrected when there is a single clear match. Publication numbers and short abbreviations use exact matching.
+
+The plane climbs in proportion to the round score total. Personal flight history, best score, daily streak and rarity counts are stored in the current browser.
+
+## Shared Daily Flight standings
+
+Daily results are counted once per browser per day. The standings show how many other flights scored lower, the median score, and the number of completed flights. Timed and untimed results are grouped separately. The service stores a day-scoped hash and score, without names or account details.
+
+On Netlify, the build uses `npm run build` and publishes `dist`. The standings function uses Netlify Blobs for persistent storage. To keep the existing GitHub Pages player URL, set the published page’s `capillion-standings` meta content to the deployed Netlify function HTTPS URL. The function accepts requests from the existing GitHub Pages origin and its own site.

@@ -1,353 +1,6 @@
 const QUESTIONS = [
   {
-    id: "cadet-honorees",
-    category: "Cadet Program",
-    prompt: "Name someone honored by a numbered Civil Air Patrol cadet achievement.",
-    scope: "Use a namesake from Achievements 1–16. The named milestone awards are separate.",
-    source: {
-      label: "CAP Stripes to Diamonds",
-      url: "https://www.gocivilairpatrol.com/programs/cadets/stripes-to-diamonds"
-    },
-    answers: [
-      ["Neil Armstrong", 10, ["Armstrong", "Neil A Armstrong"]],
-      ["John Curry", 15, ["Curry", "John F Curry", "John Francis Curry", "General Curry"]],
-      ["Sally Ride", 15, ["Ride", "Sally K Ride", "Sally Kristen Ride"]],
-      ["Hap Arnold", 30, ["Arnold", "Henry Arnold", "Henry H Arnold", "Henry Harley Arnold", "General Arnold"]],
-      ["Eddie Rickenbacker", 30, ["Rickenbacker", "Edward Rickenbacker", "Edward V Rickenbacker", "Captain Rickenbacker"]],
-      ["Jimmy Doolittle", 60, ["Doolittle", "James Doolittle", "James H Doolittle", "General Doolittle"]],
-      ["Robert Goddard", 60, ["Goddard", "Robert H Goddard", "Robert Hutchings Goddard", "Dr Goddard"]],
-      ["Mary Feik", 85, ["Feik", "Mary S Feik", "Colonel Feik"]],
-      ["Willa Brown", 85, ["Brown", "Willa Beatrice Brown", "Willa Brown Chappell"]],
-      ["George Boyd", 100, ["Boyd", "George E Boyd", "Colonel Boyd"]]
-    ]
-  },
-  {
-    id: "cadet-officer-grades",
-    category: "Cadet Program",
-    prompt: "Name a grade a CAP cadet officer can hold.",
-    scope: "There are six cadet officer grades. Standard abbreviations count.",
-    source: {
-      label: "CAP Stripes to Diamonds",
-      url: "https://www.gocivilairpatrol.com/programs/cadets/stripes-to-diamonds"
-    },
-    answers: [
-      ["Cadet Second Lieutenant", 10, ["Second Lieutenant", "Cadet 2nd Lieutenant", "Cadet 2d Lt", "2d Lt", "2nd Lt", "C/2d Lt", "C/2nd Lt"]],
-      ["Cadet Colonel", 15, ["Colonel", "Cadet Col", "Col", "C/Col"]],
-      ["Cadet Captain", 30, ["Captain", "Cadet Capt", "Capt", "C/Capt"]],
-      ["Cadet First Lieutenant", 60, ["First Lieutenant", "Cadet 1st Lieutenant", "Cadet 1st Lt", "1st Lt", "C/1st Lt", "C/1Lt"]],
-      ["Cadet Major", 85, ["Major", "Cadet Maj", "Maj", "C/Maj"]],
-      ["Cadet Lieutenant Colonel", 100, ["Lieutenant Colonel", "Cadet Lt Col", "Lt Col", "C/Lt Col"]]
-    ]
-  },
-  {
-    id: "career-pathways",
-    category: "Cadet Program",
-    prompt: "Name a National Cadet Special Activity from CAP’s career pathway examples.",
-    scope: "Use an activity named as an NCSA on CAP’s Cadet Activities page.",
-    source: {
-      label: "CAP Cadet Activities",
-      url: "https://www.gocivilairpatrol.com/programs/cadets/activities"
-    },
-    answers: [
-      ["Cadet Officer School", 10, ["COS"]],
-      ["Civic Leadership Academy", 10, ["CLA"]],
-      ["Space Operations Academy", 15, ["SOA", "Space Ops Academy"]],
-      ["Space and Rocketry School", 15, ["Space & Rocketry School", "Space Rocketry School"]],
-      ["National Cyberspace Academies", 30, ["National Cyberspace Academy", "National Cyber Academy", "CAP National Cyber Academy", "CNCA"]],
-      ["Air Force Specialized Undergraduate Pilot Training", 30, ["AFSUPT", "SUPT", "Specialized Undergraduate Pilot Training"]],
-      ["Air Force Pararescue & Survival Orientation Course", 60, ["Pararescue and Survival Orientation Course", "Pararescue Survival Orientation Course", "Air Force Pararescue and Survival Orientation Course", "PJOC"]],
-      ["Aircraft Manufacturing Academy", 60, ["AMA"]],
-      ["Engineering Technologies Academy", 85, ["Engineering Technology Academy", "ETA"]],
-      ["Space Technology and Career Exploration Academy", 85, ["Space Technology & Career Exploration Academy", "STCEA"]],
-      ["Air Force Civil Engineering Academy", 100, ["Civil Engineering Academy", "AFCEA"]],
-      ["Aviation and Aeronautics Business Academy", 100, ["Aviation & Aeronautics Business Academy", "AABA"]]
-    ]
-  },
-  {
-    id: "leadership-chapters",
-    category: "Cadet Program",
-    prompt: "Name a chapter in CAP’s Learn to Lead series.",
-    scope: "The four volumes contain 16 chapters. Use a title or its main topic.",
-    source: {
-      label: "CAP Learn to Lead Textbooks",
-      url: "https://www.gocivilairpatrol.com/programs/cadets/library/l2l"
-    },
-    answers: [
-      ["Air Force Traditions", 10, ["Air Force Tradition"]],
-      ["The Cadet & the Team", 10, ["The Cadet and the Team", "Cadet and Team", "Cadet and the Team"]],
-      ["The NCO & the Team", 15, ["The NCO and the Team", "NCO and Team", "NCO and the Team"]],
-      ["The Cadet Officer", 15, ["Cadet Officer"]],
-      ["The Leader as Commander", 15, ["Leader as Commander"]],
-      ["Effective Communication", 30, ["Effective Communications"]],
-      ["The Art & the Science", 30, ["The Art and the Science", "Art and Science", "Art and the Science"]],
-      ["The Staff Officer", 30, ["Staff Officer"]],
-      ["Brainpower for Leadership", 60, ["Brain Power for Leadership"]],
-      ["Schools of Thought", 60, ["School of Thought", "Leadership Schools of Thought"]],
-      ["The Human Element", 60, ["Human Element"]],
-      ["Introduction to Strategic Leadership", 85, ["Intro to Strategic Leadership", "Strategic Leadership"]],
-      ["Strategic Communication & Negotiation", 85, ["Strategic Comm & Negotiation", "Strategic Communication and Negotiation", "Strategic Negotiation"]],
-      ["Organizational Culture & Change", 85, ["Organizational Culture and Change", "Organizational Culture"]],
-      ["Leading Public & Volunteer Organizations", 100, ["Leading Public and Volunteer Organizations", "Leading Public & Volunteer Orgs", "Leading Volunteer Organizations"]],
-      ["Airpower as Strategic Laboratory", 100, ["Air Power as Strategic Laboratory", "Airpower as a Strategic Laboratory"]]
-    ]
-  },
-  {
-    id: "aerospace-dimensions",
-    category: "Aerospace",
-    prompt: "Name a module from CAP’s Aerospace Dimensions curriculum.",
-    scope: "Enter the topic of one of the seven modules.",
-    source: {
-      label: "CAP Aerospace Curriculum Map",
-      url: "https://www.gocivilairpatrol.com/media/cms/P_6011_919C5849F2A2E.pdf#page=18"
-    },
-    answers: [
-      ["Introduction to Flight", 10, ["Intro to Flight"]],
-      ["Rockets", 15, ["Rocketry", "Rocket"]],
-      ["Spacecraft", 30, ["Space Craft"]],
-      ["Cyber Security", 30, ["Cybersecurity", "Cyber"]],
-      ["Aircraft Systems and Airports", 60, ["Aircraft Systems & Airports", "Aircraft Systems", "Airports"]],
-      ["Space Environment", 85, ["The Space Environment"]],
-      ["Air Environment", 100, ["The Air Environment"]]
-    ]
-  },
-  {
-    id: "stem-kit-topics",
-    category: "Aerospace",
-    prompt: "Name a STEM kit topic featured in CAP’s cadet aerospace curriculum map.",
-    scope: "Think of one of the seven example topics in the March 2026 map.",
-    source: {
-      label: "CAP Aerospace Curriculum Map",
-      url: "https://www.gocivilairpatrol.com/media/cms/P_6011_919C5849F2A2E.pdf#page=18"
-    },
-    answers: [
-      ["Flight simulator", 10, ["Flight simulators", "Flight simulation", "Flight sim"]],
-      ["Robotics", 15, ["Robots", "Robot"]],
-      ["Astronomy", 30, ["Telescope", "Telescopes"]],
-      ["Weather", 30, ["Meteorology", "Weather station"]],
-      ["Quadcopter", 60, ["Quadcopters", "Drone", "Drones", "UAV", "sUAS"]],
-      ["Navigation", 85, ["GPS"]],
-      ["Hydraulics", 100, ["Hydraulic systems"]]
-    ]
-  },
-  {
-    id: "basic-clouds",
-    category: "Aerospace",
-    prompt: "Name one of the ten basic cloud types a cadet might study in aviation weather.",
-    scope: "Use the formal cloud type, such as a name ending in -stratus.",
-    source: {
-      label: "NOAA Ten Basic Clouds",
-      url: "https://www.noaa.gov/jetstream/clouds/ten-basic-clouds"
-    },
-    answers: [
-      ["Cumulus", 10, ["Cumulus cloud", "Cu"]],
-      ["Cirrus", 15, ["Cirrus cloud", "Ci"]],
-      ["Stratus", 15, ["Stratus cloud", "St"]],
-      ["Cumulonimbus", 30, ["Cumulonimbus cloud", "Cb"]],
-      ["Stratocumulus", 30, ["Stratocumulus cloud", "Sc"]],
-      ["Nimbostratus", 60, ["Nimbostratus cloud", "Ns"]],
-      ["Altocumulus", 60, ["Altocumulus cloud", "Ac"]],
-      ["Altostratus", 85, ["Altostratus cloud", "As"]],
-      ["Cirrostratus", 85, ["Cirrostratus cloud", "Cs"]],
-      ["Cirrocumulus", 100, ["Cirrocumulus cloud", "Cc"]]
-    ]
-  },
-  {
-    id: "shuttle-orbiters",
-    category: "Aerospace",
-    prompt: "Name a NASA Space Shuttle orbiter.",
-    scope: "The approach-and-landing test orbiter counts, along with the five that flew in space.",
-    source: {
-      label: "NASA Space Shuttle Orbiters",
-      url: "https://www.nasa.gov/space-shuttle-recordation/orbiter-vehicle/"
-    },
-    answers: [
-      ["Discovery", 10, ["OV-103", "Space Shuttle Discovery", "Shuttle Discovery"]],
-      ["Challenger", 15, ["OV-099", "OV-99", "Space Shuttle Challenger", "Shuttle Challenger"]],
-      ["Columbia", 30, ["OV-102", "Space Shuttle Columbia", "Shuttle Columbia"]],
-      ["Atlantis", 60, ["OV-104", "Space Shuttle Atlantis", "Shuttle Atlantis"]],
-      ["Endeavour", 85, ["Endeavor", "OV-105", "Space Shuttle Endeavour", "Space Shuttle Endeavor", "Shuttle Endeavour"]],
-      ["Enterprise", 100, ["OV-101", "Space Shuttle Enterprise", "Shuttle Enterprise"]]
-    ]
-  },
-  {
-    id: "cap-regions",
-    category: "CAP Geography",
-    prompt: "Name one of Civil Air Patrol’s eight geographic regions.",
-    scope: "Use the region name or its standard three-letter abbreviation.",
-    source: {
-      label: "CAP Regions, Wings and Locations",
-      url: "https://www.gocivilairpatrol.com/members/cap-unit-web-sites"
-    },
-    answers: [
-      ["Pacific Region", 10, ["Pacific", "PCR"]],
-      ["Northeast Region", 15, ["Northeast", "North East", "NER"]],
-      ["Southeast Region", 15, ["Southeast", "South East", "SER"]],
-      ["Southwest Region", 30, ["Southwest", "South West", "SWR"]],
-      ["Mid-Atlantic Region", 60, ["Mid-Atlantic", "Mid Atlantic Region", "Mid Atlantic", "MAR"]],
-      ["Rocky Mountain Region", 85, ["Rocky Mountain", "Rocky Mountains", "Rocky Mt Region", "RMR"]],
-      ["Great Lakes Region", 85, ["Great Lakes", "GLR"]],
-      ["North Central Region", 100, ["North Central", "NCR"]]
-    ]
-  },
-  {
-    id: "pacific-wings",
-    category: "CAP Geography",
-    prompt: "Name a wing in Civil Air Patrol’s Pacific Region.",
-    scope: "The state name, wing name or postal abbreviation counts.",
-    source: {
-      label: "CAP Pacific Region",
-      url: "https://pcr.cap.gov/"
-    },
-    answers: [
-      ["California Wing", 10, ["California", "CA", "CAWG"]],
-      ["Hawaiʻi Wing", 15, ["Hawaii", "Hawaii Wing", "HI", "HIWG"]],
-      ["Alaska Wing", 30, ["Alaska", "AK", "AKWG"]],
-      ["Washington Wing", 60, ["Washington", "Washington State", "WA", "WAWG"]],
-      ["Oregon Wing", 85, ["Oregon", "OR", "ORWG"]],
-      ["Nevada Wing", 100, ["Nevada", "NV", "NVWG"]]
-    ]
-  },
-  {
-    id: "mid-atlantic-wings",
-    category: "CAP Geography",
-    prompt: "Name a wing in Civil Air Patrol’s Mid-Atlantic Region.",
-    scope: "Use one of the region’s seven wings, including its Washington, D.C.-area wing.",
-    source: {
-      label: "CAP National Capital Wing",
-      url: "https://natcapwg.cap.gov/about"
-    },
-    answers: [
-      ["Virginia Wing", 10, ["Virginia", "VA", "VAWG"]],
-      ["Maryland Wing", 15, ["Maryland", "MD", "MDWG"]],
-      ["North Carolina Wing", 30, ["North Carolina", "NC", "NCWG"]],
-      ["Delaware Wing", 30, ["Delaware", "DE", "DEWG"]],
-      ["South Carolina Wing", 60, ["South Carolina", "SC", "SCWG"]],
-      ["West Virginia Wing", 85, ["West Virginia", "WV", "WVWG"]],
-      ["National Capital Wing", 100, ["National Capital", "National Capitol Wing", "Washington DC", "District of Columbia", "DC", "DCWG", "NATCAP"]]
-    ]
-  },
-  {
-    id: "cadet-exchange",
-    category: "CAP Geography",
-    prompt: "Name a place outside the U.S. listed by the International Air Cadet Exchange Association.",
-    scope: "CAP represents the United States. Use another nation or territory in the association’s handbook.",
-    source: {
-      label: "International Air Cadet Exchange Association",
-      url: "https://iacea.com/handbook/participating-organisations"
-    },
-    answers: [
-      ["Canada", 10, []],
-      ["United Kingdom", 10, ["UK", "Great Britain", "Britain", "England"]],
-      ["Australia", 15, []],
-      ["France", 15, []],
-      ["Germany", 15, []],
-      ["Japan", 30, []],
-      ["New Zealand", 30, ["NZ", "Aotearoa"]],
-      ["China", 30, ["People's Republic of China", "PRC"]],
-      ["Netherlands", 60, ["The Netherlands", "Holland"]],
-      ["Belgium", 60, []],
-      ["Sweden", 60, []],
-      ["South Korea", 85, ["Republic of Korea", "ROK"]],
-      ["Hong Kong", 85, ["Hong Kong SAR", "HK"]],
-      ["Türkiye", 85, ["Turkey", "Turkiye"]],
-      ["Philippines", 100, ["The Philippines"]],
-      ["Luxembourg", 100, []]
-    ]
-  },
-  {
-    id: "coastal-patrol-bases",
-    category: "CAP History",
-    prompt: "Name a community that hosted a World War II CAP Coastal Patrol base.",
-    scope: "Use the final location of one of the 21 numbered coastal bases. A state alone is too broad.",
-    source: {
-      label: "U.S. Air Force History of Civil Air Patrol",
-      url: "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo126575/pdf/GOVPUB-D301-PURL-gpo126575.pdf#page=32"
-    },
-    answers: [
-      ["Atlantic City, New Jersey", 10, ["Atlantic City", "Atlantic City NJ", "Bader Field"]],
-      ["Miami, Florida", 10, ["Miami", "Miami FL"]],
-      ["Corpus Christi, Texas", 10, ["Corpus Christi", "Corpus Christi TX"]],
-      ["Bar Harbor, Maine", 15, ["Bar Harbor", "Bar Harbor ME"]],
-      ["Rehoboth, Delaware", 15, ["Rehoboth", "Rehoboth DE", "Rehoboth Beach", "Rehoboth Beach DE"]],
-      ["Portland, Maine", 15, ["Portland", "Portland ME"]],
-      ["Brownsville, Texas", 30, ["Brownsville", "Brownsville TX"]],
-      ["Panama City, Florida", 30, ["Panama City", "Panama City FL"]],
-      ["Sarasota, Florida", 30, ["Sarasota", "Sarasota FL"]],
-      ["Charleston, South Carolina", 30, ["Charleston", "Charleston SC", "James Island", "James Island SC", "James Island Charleston South Carolina"]],
-      ["Beaumont, Texas", 30, ["Beaumont", "Beaumont TX"]],
-      ["St. Simons Island, Georgia", 60, ["St Simons Island", "St Simons Island GA", "Saint Simons Island", "St Simons"]],
-      ["Beaufort, North Carolina", 60, ["Beaufort", "Beaufort NC"]],
-      ["Falmouth, Massachusetts", 60, ["Falmouth", "Falmouth MA"]],
-      ["Flagler Beach, Florida", 85, ["Flagler Beach", "Flagler Beach FL"]],
-      ["Grand Isle, Louisiana", 85, ["Grand Isle", "Grand Isle LA"]],
-      ["Manteo, North Carolina", 85, ["Manteo", "Manteo NC"]],
-      ["Riverhead, New York", 85, ["Riverhead", "Riverhead NY", "Suffolk", "Suffolk County", "Suffolk Riverhead Long Island New York"]],
-      ["Pascagoula, Mississippi", 85, ["Pascagoula", "Pascagoula MS"]],
-      ["Lantana, Florida", 100, ["Lantana", "Lantana FL"]],
-      ["Parksley, Virginia", 100, ["Parksley", "Parksley VA"]]
-    ]
-  },
-  {
-    id: "wartime-service",
-    category: "CAP History",
-    prompt: "Name a type of work CAP volunteers performed during World War II.",
-    scope: "Use one of the six roles highlighted in CAP National Headquarters’ historical timeline.",
-    source: {
-      label: "CAP National Headquarters History",
-      url: "https://www.gocivilairpatrol.com/about/history-of-civil-air-patrol"
-    },
-    answers: [
-      ["Coastal patrol", 10, ["Coastal patrols", "Anti-submarine patrol", "Submarine patrol", "Sub patrol", "Antisubmarine patrol", "Coast patrol"]],
-      ["Missing aircraft searches", 15, ["Missing aircraft search", "Search and rescue", "SAR", "Searching for missing aircraft", "Aircraft search"]],
-      ["Courier missions", 30, ["Courier", "Courier flights", "Courier mission", "Air courier", "Delivering messages"]],
-      ["Disaster relief", 60, ["Disaster response", "Disaster assistance"]],
-      ["Aircraft warning", 85, ["Air warning", "Aircraft spotting", "Aircraft warning service", "Air raid warning", "Airplane spotting"]],
-      ["Forest patrols", 100, ["Forest patrol", "Forest fire patrol", "Fire patrol", "Forest fire spotting", "Wildfire patrol"]]
-    ]
-  },
-  {
-    id: "early-commanders",
-    category: "CAP History",
-    prompt: "Name a Civil Air Patrol national commander who served by December 1963.",
-    scope: "CAP Times pictured seven early leaders in its December 1963 retrospective.",
-    source: {
-      label: "CAP Times Archive, December 1963",
-      url: "https://history.cap.gov/media/cms/CAP_8AA6B27689B20.pdf"
-    },
-    answers: [
-      ["John F. Curry", 10, ["Curry", "John Curry", "John Francis Curry", "General Curry"]],
-      ["Earle L. Johnson", 15, ["Johnson", "Earle Johnson", "Earl Johnson", "Colonel Johnson"]],
-      ["Lucas V. Beau", 30, ["Beau", "Lucas Beau", "General Beau"]],
-      ["Frederic H. Smith Jr.", 30, ["Smith", "Frederic Smith", "Frederic Smith Jr", "Frederick Smith", "Frederick Smith Jr", "General Smith"]],
-      ["Walter R. Agee", 60, ["Agee", "Walter Agee", "General Agee"]],
-      ["Paul C. Ashworth", 85, ["Ashworth", "Paul Ashworth", "Colonel Ashworth"]],
-      ["Stephen D. McElroy", 100, ["McElroy", "Stephen McElroy", "General McElroy"]]
-    ]
-  },
-  {
-    id: "cap-aircraft",
-    category: "CAP History",
-    prompt: "Name an aircraft model in Nevada Wing’s CAP fleet retrospective.",
-    scope: "The 2018 article covers volunteer-owned aircraft, surplus trainers and later fleet workhorses.",
-    source: {
-      label: "Nevada Wing, CAP Airplanes Then and Now",
-      url: "https://nvwg.cap.gov/news/silver-wings-over-nevada/2011-2020/2018/spring-2018/cap-airplanes-then-and-now"
-    },
-    answers: [
-      ["Cessna 172", 10, ["C172", "172", "Cessna Skyhawk", "Skyhawk"]],
-      ["Cessna 182", 15, ["C182", "182", "Cessna Skylane", "Skylane"]],
-      ["Cessna 206", 15, ["C206", "206", "Cessna Stationair", "Stationair"]],
-      ["Piper J-3 Cub", 30, ["Piper Cub", "J-3", "Piper J-3", "L-4", "Piper L-4", "Piper Grasshopper"]],
-      ["Beech T-34 Mentor", 30, ["Beech T-34", "Beechcraft T-34", "Beechcraft T-34 Mentor", "T-34", "T-34 Mentor", "Mentor"]],
-      ["Cessna L-19 Bird Dog", 60, ["L-19", "L-19 Bird Dog", "Cessna L-19", "O-1", "Cessna O-1", "Cessna O-1 Bird Dog", "Bird Dog"]],
-      ["Aeronca L-16", 85, ["L-16", "Aeronca L-16A", "Aeronca L-16B"]],
-      ["Stinson 10A", 85, ["Stinson 10", "Stinson Voyager", "Stinson 10A Voyager", "Voyager 10A"]],
-      ["Gippsland Airvan", 100, ["GippsAero GA8", "Gippsland GA8", "GA8", "GA8 Airvan", "Airvan"]]
-    ]
-  },
-  {
     id: "former-commanders",
-    category: "CAP History",
     prompt: "Name a former Civil Air Patrol national commander.",
     scope: "Former commanders in the wartime and modern eras count. Their surnames are accepted when unambiguous.",
     source: {
@@ -381,7 +34,6 @@ const QUESTIONS = [
   },
   {
     id: "ncsa-wikipedia",
-    category: "Cadet Program",
     prompt: "Name a National Cadet Special Activity.",
     scope: "Use an activity on Wikipedia’s 2021 list. Historical programs and names count.",
     source: {
@@ -434,7 +86,6 @@ const QUESTIONS = [
   },
   {
     id: "specialty-tracks",
-    category: "Senior Members",
     prompt: "Name a CAP specialty track.",
     scope: "Enter a specialty track name, common abbreviation or CAPR 40-1 track code.",
     source: {
@@ -468,7 +119,6 @@ const QUESTIONS = [
   },
   {
     id: "senior-awards",
-    category: "Senior Members",
     prompt: "Name a CAP senior member award.",
     scope: "Individual education, service and achievement awards in the answer key count. Award names and common short names work.",
     source: {
@@ -497,7 +147,6 @@ const QUESTIONS = [
   },
   {
     id: "cap-regulations",
-    category: "Publications",
     prompt: "Name a Civil Air Patrol regulation.",
     scope: "Enter the CAPR number or a title from the curated national publications answer key.",
     source: {
@@ -537,7 +186,6 @@ const QUESTIONS = [
   },
   {
     id: "cap-pamphlets",
-    category: "Publications",
     prompt: "Name a Civil Air Patrol pamphlet.",
     scope: "Enter the CAPP number or a title from the curated national publications answer key.",
     source: {
@@ -573,7 +221,6 @@ const QUESTIONS = [
   },
   {
     id: "cap-visual-aids",
-    category: "Publications",
     prompt: "Name a Civil Air Patrol visual aid.",
     scope: "Enter the CAPVA number or a title from the national visual aids index.",
     source: {
@@ -603,3 +250,5 @@ const QUESTIONS = [
     ]
   }
 ];
+
+if (typeof module !== 'undefined' && module.exports) module.exports = QUESTIONS;
